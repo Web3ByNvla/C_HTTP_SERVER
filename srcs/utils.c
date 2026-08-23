@@ -46,3 +46,23 @@ int   ft_strlen(char *str)
     i++;
   return(i); 
 }
+
+int  msg_socket(int socket_descriptor, char *msg) 
+{
+  int   len;
+
+  len = ft_strlen(msg);
+  return(write(socket_descriptor, msg, len));
+}
+
+void  ft_putstr(char *str)
+{
+  int i; 
+
+  i = 0; 
+  while(str[i])
+  {
+    write(1, &str[i], 1);
+    i++; 
+  }
+}
